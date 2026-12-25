@@ -4,6 +4,10 @@
 
 Adapted from [Jayeskumar/agent_army](https://github.com/Jayeskumar/agent_army) for the **Open Agentic Web Challenge** (Cognizant AI Lab, MIT NANDA, Mozilla Otari, AWS).
 
+- **Live demo (GitHub Pages):** https://jayeskumar.github.io/agent-army-web/
+- **Source code:** https://github.com/Jayeskumar/agent-army-web
+- **Manifest:** https://jayeskumar.github.io/agent-army-web/agent-manifest.json
+
 ## Why Agent Army Web?
 
 `agent_army` is a Python CLI multi-agent SDLC framework where a **Commander** dynamically dispatches 25 specialist agents across 7 engineering divisions with CI-style quality gates (`0` pass / `2` blocked) and Markdown After-Action Reports.

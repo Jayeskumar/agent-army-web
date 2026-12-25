@@ -15,11 +15,12 @@ Browser-native SDLC multi-agent network on the Open Agentic Web — zero backend
 ## Selected Track / Category
 Open Agentic Web Challenge — General Submission (Public Open Agentic Website + Reusable Community Validator Tool)
 
-## Public Links (fill after pushing & deploying)
-- **Live Public Agentic Website URL:** `<DEPLOYED_HTTPS_URL>` (e.g., Vercel or GitHub Pages URL serving `public/`)
-- **Public Manifest URL:** `<DEPLOYED_HTTPS_URL>/agent-manifest.json`
-- **Public Network Definition URL:** `<DEPLOYED_HTTPS_URL>/agent_army_sdlc.network.json`
-- **GitHub Repository URL:** `https://github.com/Jayeskumar/agent-army-web` (adapted from `https://github.com/Jayeskumar/agent_army`)
+## Public Links
+- **Live Public Agentic Website URL (GitHub Pages, verified HTTP 200):** https://jayeskumar.github.io/agent-army-web/
+- **Public Manifest URL (verified HTTP 200, valid JSON, `Access-Control-Allow-Origin: *`):** https://jayeskumar.github.io/agent-army-web/agent-manifest.json
+- **Public Network Definition URL (verified HTTP 200):** https://jayeskumar.github.io/agent-army-web/agent_army_sdlc.network.json
+- **Public Links Map URL (verified HTTP 200):** https://jayeskumar.github.io/agent-army-web/links.json
+- **GitHub Repository URL (public):** https://github.com/Jayeskumar/agent-army-web (adapted from `https://github.com/Jayeskumar/agent_army`)
 - **YouTube Demo Video URL (<= 2 min, public, entrant voice):** `<YOUTUBE_VIDEO_URL>`
 
 ---
