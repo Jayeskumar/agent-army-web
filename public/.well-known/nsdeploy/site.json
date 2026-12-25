@@ -1,0 +1,11 @@
+{
+  "protocol": "nsdeploy-discovery/v1",
+  "manifest": "../../agent-manifest.json",
+  "exports": [
+    {
+      "name": "agent_army_sdlc",
+      "front_man": "commander",
+      "hocon": "../../agent_army_sdlc.network.json"
+    }
+  ]
+}

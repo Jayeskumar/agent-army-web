@@ -1,0 +1,24 @@
+{
+  "name": "agent-army-open-agentic-web",
+  "version": "1.0.0",
+  "description": "Browser-native Open Agentic Web (MVP Profile 0.3) adaptation of Jayeskumar/agent_army.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "validate": "node tools/validate-oaw.mjs ./public",
+    "test": "node --test tests/spec-compliance.test.mjs"
+  },
+  "keywords": [
+    "open-agentic-web",
+    "neuro-san",
+    "multi-agent",
+    "agent-army",
+    "browser-agents",
+    "byok"
+  ],
+  "author": "Jayeskumar M <jayesakil@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

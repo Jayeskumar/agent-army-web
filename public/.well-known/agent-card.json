@@ -1,0 +1,32 @@
+{
+  "name": "Agent Army Web",
+  "description": "Browser-native Open Agentic Web multi-agent SDLC command network adapted from Jayeskumar/agent_army.",
+  "version": "1.0.0",
+  "protocol": "worldwide-agentic-web-mvp/0.3",
+  "manifest": "../agent-manifest.json",
+  "network_definition": "../agent_army_sdlc.network.json",
+  "links": "../links.json",
+  "capabilities": {
+    "browser_execution": true,
+    "byok_inference": true,
+    "peer_federation": true,
+    "quality_gates": true
+  },
+  "skills": [
+    {
+      "id": "sdlc-mission-planning",
+      "name": "SDLC Mission Planning",
+      "description": "Dispatches specialist agents across Strategy, Engineering, Quality, Security, and Release divisions."
+    },
+    {
+      "id": "quality-gate-evaluation",
+      "name": "CI Quality Gate Evaluation",
+      "description": "Evaluates blocking findings and returns Agent Army exit codes (0 pass, 2 blocked)."
+    },
+    {
+      "id": "after-action-reporting",
+      "name": "After-Action Report Export",
+      "description": "Generates structured Markdown after-action reports from mission artifacts."
+    }
+  ]
+}

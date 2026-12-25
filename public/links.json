@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "agent_army_sdlc": {
+      "external_security_peer": ""
+    }
+  }
+}

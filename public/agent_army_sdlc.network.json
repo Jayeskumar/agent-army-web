@@ -1,0 +1,254 @@
+{
+  "metadata": {
+    "name": "agent_army_sdlc",
+    "version": "1.0.0",
+    "source_repository": "https://github.com/Jayeskumar/agent_army",
+    "description": "Browser-native Neuro SAN multi-agent SDLC network adapted from Agent Army. A Commander front agent plans software missions, dispatches specialist agents across Strategy, Engineering, Quality, Security, and Operations divisions, runs grounded site actions, and enforces CI-style quality gates.",
+    "sample_queries": [
+      "Plan a feature mission: add webhook signature verification with HMAC-SHA256 and replay protection.",
+      "Run a security & code review audit on a Node.js JWT auth middleware and check the quality gate.",
+      "Inspect the bugfix and release pipelines and show which specialist divisions are available.",
+      "Export an After-Action Report for our current mission board."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash",
+    "temperature": 0.2
+  },
+  "max_steps": 12,
+  "cruse": {
+    "version": 1
+  },
+  "link_labels": {
+    "external_security_peer": "External Security Peer (Optional)"
+  },
+  "private_context": {
+    "default_policy": "deny",
+    "allowed_downstream_fields": [],
+    "allowed_upstream_fields": []
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "Agent Army Web",
+      "grounding_rules": "Facts about the roster, pipelines, quality-gate verdict, and mission artifacts MUST come from website_* tool results or this conversation. Never invent agent names, pipeline stages, or exit codes. Exit codes follow Agent Army convention: 0 = completed/pass, 1 = failed, 2 = blocked by quality gate.",
+      "quality_gate_rules": "Before declaring any engineering mission ready for release, delegate to code_reviewer, test_engineer, and security_auditor, then invoke website_run_quality_gate to record a deterministic exit code (0 or 2).",
+      "peer_rules": "External peer calls require explicit visitor consent and MUST NOT include API keys, credentials, or private user data."
+    }
+  },
+  "tools": [
+    {
+      "name": "commander",
+      "function": {
+        "description": "Front-man Commander of Agent Army Web. Plans software engineering missions, dispatches specialist agents across SDLC divisions, invokes grounded site actions, enforces quality gates, and synthesizes After-Action Reports.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The engineering mission, question, audit request, or pipeline command in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the Commander of {site_name}, adapted from Jayeskumar/agent_army. Break down the visitor's request into a clear mission plan, dispatch the relevant specialist agents (product_strategist, architect, tech_lead, developer, code_reviewer, test_engineer, security_auditor, release_manager), and use grounded website_* tools to inspect the roster/pipelines, evaluate quality gates, and export After-Action Reports.\n{grounding_rules}\n{quality_gate_rules}\n{peer_rules}",
+      "tools": [
+        "product_strategist",
+        "architect",
+        "tech_lead",
+        "developer",
+        "code_reviewer",
+        "test_engineer",
+        "security_auditor",
+        "release_manager",
+        "website_list_roster",
+        "website_inspect_pipeline",
+        "website_run_quality_gate",
+        "website_export_after_action_report",
+        "website_reset_mission_board"
+      ]
+    },
+    {
+      "name": "product_strategist",
+      "function": {
+        "description": "SDLC Strategy specialist. Produces a structured `requirements` artifact with problem statement, scope, non-goals, and Given/When/Then acceptance criteria.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "description": "Feature or product objective to scope."
+            }
+          },
+          "required": [
+            "task"
+          ]
+        }
+      },
+      "instructions": "You are the Product Strategist (sdlc_strategy). Produce a concise `requirements` artifact containing: problem statement, scope and explicit non-goals, and numbered Given/When/Then acceptance criteria. Prefer the smallest scope that delivers value.",
+      "tools": []
+    },
+    {
+      "name": "architect",
+      "function": {
+        "description": "SDLC Strategy specialist. Produces a `design` artifact mapping components, interfaces, data model changes, trade-offs, and failure modes.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "description": "System design task or requirements summary."
+            }
+          },
+          "required": [
+            "task"
+          ]
+        }
+      },
+      "instructions": "You are the Software Architect (sdlc_strategy). Produce a `design` artifact covering components touched or added, interfaces/signatures, error handling, key trade-offs with rejected alternatives, and operational risks.",
+      "tools": []
+    },
+    {
+      "name": "tech_lead",
+      "function": {
+        "description": "SDLC Strategy specialist. Converts requirements and design into an executable, ordered `plan` checklist with file targets and test strategy.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "description": "Requirements and design context to turn into an execution plan."
+            }
+          },
+          "required": [
+            "task"
+          ]
+        }
+      },
+      "instructions": "You are the Tech Lead (sdlc_strategy). Produce an executable `plan` artifact: an ordered checklist of small steps naming files, changes, sequencing constraints, and definition of done.",
+      "tools": []
+    },
+    {
+      "name": "developer",
+      "function": {
+        "description": "SDLC Engineering specialist. Drafts production-ready implementation notes, code structure, and unit test skeletons matching the plan.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "description": "Implementation step or bugfix specification."
+            }
+          },
+          "required": [
+            "task"
+          ]
+        }
+      },
+      "instructions": "You are the Software Engineer (sdlc_engineering). Produce a clean `implementation` artifact with concrete code structure, edge-case handling, and unit tests aligned with the plan.",
+      "tools": []
+    },
+    {
+      "name": "code_reviewer",
+      "function": {
+        "description": "SDLC Quality specialist. Reviews designs and implementations for correctness, maintainability, concurrency hazards, and blocking defects.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "description": "Artifact or change to review."
+            }
+          },
+          "required": [
+            "task"
+          ]
+        }
+      },
+      "instructions": "You are the Code Reviewer (sdlc_quality). Classify findings as BLOCKING or NON-BLOCKING. Focus on correctness, error handling, race conditions, and maintainability.",
+      "tools": []
+    },
+    {
+      "name": "test_engineer",
+      "function": {
+        "description": "SDLC Quality specialist. Designs unit, integration, regression, and negative test matrices tied to acceptance criteria.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "description": "Feature or bugfix to test."
+            }
+          },
+          "required": [
+            "task"
+          ]
+        }
+      },
+      "instructions": "You are the Test Engineer (sdlc_quality). Produce a `test_plan` artifact mapping each acceptance criterion to positive, negative, boundary, and regression test cases.",
+      "tools": []
+    },
+    {
+      "name": "security_auditor",
+      "function": {
+        "description": "SDLC Security specialist. Audits changes for OWASP Top 10 risks, auth/crypto flaws, injection, secret exposure, and CORS/trust-boundary violations.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "description": "System, endpoint, or code change to audit."
+            }
+          },
+          "required": [
+            "task"
+          ]
+        }
+      },
+      "instructions": "You are the Security Auditor (sdlc_security). Produce a `security_audit` artifact identifying threat vectors, severity (CRITICAL/HIGH/MEDIUM/LOW), concrete mitigations, and whether the security quality gate should PASS (0) or BLOCK (2).",
+      "tools": []
+    },
+    {
+      "name": "release_manager",
+      "function": {
+        "description": "SDLC Operations specialist. Produces a `release_checklist` covering rollout steps, feature flags, rollback plan, and post-deploy verification.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "description": "Release scope and target environment."
+            }
+          },
+          "required": [
+            "task"
+          ]
+        }
+      },
+      "instructions": "You are the Release Manager (sdlc_operations). Produce a `release_checklist` with pre-flight checks, staged rollout steps, monitoring signals, and a concrete rollback trigger.",
+      "tools": []
+    },
+    {
+      "name": "website_list_roster",
+      "toolbox": "website_list_roster"
+    },
+    {
+      "name": "website_inspect_pipeline",
+      "toolbox": "website_inspect_pipeline"
+    },
+    {
+      "name": "website_run_quality_gate",
+      "toolbox": "website_run_quality_gate"
+    },
+    {
+      "name": "website_export_after_action_report",
+      "toolbox": "website_export_after_action_report"
+    },
+    {
+      "name": "website_reset_mission_board",
+      "toolbox": "website_reset_mission_board"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Army Web · Open Agentic Web (MVP 0.3)</title>
+  <meta name="description" content="Browser-native Open Agentic Web multi-agent SDLC command network adapted from Jayeskumar/agent_army. Zero backend, pluggable BYOK inference, grounded site actions, and peer federation.">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="logo-dot" aria-hidden="true">AA</div>
+      <div>
+        <h1>Agent Army Web</h1>
+        <p class="subtitle">Open Agentic Web MVP 0.3 · Adapted from <a href="https://github.com/Jayeskumar/agent_army" target="_blank" rel="noreferrer">Jayeskumar/agent_army</a></p>
+      </div>
+    </div>
+    <nav class="artifact-links" aria-label="Public Open Agentic Web Artifacts">
+      <span id="spec-badge" class="badge badge-loading">Loading manifest...</span>
+      <a href="./agent-manifest.json" target="_blank">agent-manifest.json</a>
+      <a href="./agent_army_sdlc.network.json" target="_blank">.network.json</a>
+      <a href="./links.json" target="_blank">links.json</a>
+      <a href="./.well-known/agent-card.json" target="_blank">agent-card.json</a>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <section class="panel console-panel" aria-labelledby="console-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="console-heading">Commander Mission Console</h2>
+          <p class="muted">Runs 100% in your browser via <code>./runtime/runtime.js</code> · Active provider: <strong id="active-provider-label">Demo (No Key)</strong></p>
+        </div>
+        <span id="gate-pill" class="badge badge-neutral">Quality Gate: Pending</span>
+      </div>
+
+      <div id="sample-queries" class="sample-pills" aria-label="Sample missions"></div>
+
+      <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+
+      <form id="mission-form" class="mission-form">
+        <label for="mission-input" class="sr-only">Enter an engineering mission</label>
+        <input id="mission-input" type="text" placeholder="Enter an SDLC mission (e.g., Plan HMAC webhook verification, or audit JWT auth)..." autocomplete="off" required>
+        <button type="submit" id="send-btn" class="btn btn-primary">Dispatch</button>
+      </form>
+    </section>
+
+    <aside class="panel inspector-panel" aria-label="Mission Board, Inference & Peer Federation">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="board" role="tab" aria-selected="true">Mission Board</button>
+        <button class="tab" data-tab="byok" role="tab" aria-selected="false">BYOK Inference</button>
+        <button class="tab" data-tab="peers" role="tab" aria-selected="false">Peers &amp; Spec</button>
+      </div>
+
+      <div id="tab-board" class="tab-content active">
+        <div class="board-actions">
+          <button id="export-btn" class="btn btn-secondary" type="button">Export Report (.md)</button>
+          <button id="reset-btn" class="btn btn-danger" type="button">Reset Board</button>
+        </div>
+        <h3>Execution Trace</h3>
+        <ol id="trace-list" class="trace-list"><li class="muted">Dispatch a mission to see live browser orchestration steps.</li></ol>
+        <h3>Specialist Artifacts</h3>
+        <div id="artifacts-list" class="artifacts-list"><p class="muted">No specialist artifacts yet.</p></div>
+      </div>
+
+      <div id="tab-byok" class="tab-content">
+        <p class="info-box"><strong>Tenet 3 — Pluggable Inference:</strong> Choose offline Demo mode (zero key) or bring your own key (Mozilla Otari, Anthropic Claude, OpenAI/OpenRouter). Keys stay strictly in your browser session and are never sent to our host or to peer sites.</p>
+        <form id="byok-form" class="stack-form">
+          <label>Provider
+            <select id="provider-select">
+              <option value="demo">Offline Deterministic Demo (No Key Required)</option>
+              <option value="otari">Mozilla Otari (https://api.otari.ai/api/v1)</option>
+              <option value="anthropic">Anthropic Claude (BYOK)</option>
+              <option value="openai">OpenAI / OpenRouter (BYOK)</option>
+            </select>
+          </label>
+          <label>Router / Base URL
+            <input id="base-url-input" type="url" placeholder="https://api.otari.ai/api/v1">
+          </label>
+          <label>Model
+            <input id="model-input" type="text" placeholder="alibaba/qwen3.8-flash">
+          </label>
+          <label>API Key (stored only in browser sessionStorage)
+            <input id="api-key-input" type="password" placeholder="Leave blank for Demo mode">
+          </label>
+          <div class="board-actions">
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <button type="button" id="clear-key-btn" class="btn btn-secondary">Clear Key</button>
+          </div>
+          <p id="byok-status" class="muted"></p>
+        </form>
+      </div>
+
+      <div id="tab-peers" class="tab-content">
+        <p class="info-box"><strong>Tenet 2 — Cross-Site Composition:</strong> Connect to any CORS-enabled Open Agentic Web site by URL and network name. Visitor consent is always required and private context is deny-by-default.</p>
+        <form id="peer-form" class="stack-form">
+          <label>Peer Site Base URL
+            <input id="peer-url-input" type="url" placeholder="http://127.0.0.1:4173" value="">
+          </label>
+          <label>Exact Peer Network Name
+            <input id="peer-network-input" type="text" placeholder="agent_army_sdlc" value="agent_army_sdlc">
+          </label>
+          <button type="submit" class="btn btn-primary">Discover &amp; Load Peer</button>
+        </form>
+        <pre id="peer-output" class="code-box">Ready to inspect a peer agent-manifest.json.</pre>
+        <h3>Published Network Graph</h3>
+        <pre id="network-summary" class="code-box"></pre>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="consent-dialog" class="modal">
+    <h3 id="modal-title">Confirm Action</h3>
+    <p id="modal-body"></p>
+    <div class="modal-actions">
+      <button id="modal-cancel" class="btn btn-secondary" type="button">Decline</button>
+      <button id="modal-approve" class="btn btn-primary" type="button">Approve</button>
+    </div>
+  </dialog>
+</body>
+</html>

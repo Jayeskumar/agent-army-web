@@ -1,0 +1,124 @@
+{
+  "spec_version": "worldwide-agentic-web-mvp/0.3",
+  "brand": "Agent Army Web — Browser-Native SDLC Multi-Agent Network",
+  "author": {
+    "name": "Jayeskumar M",
+    "github": "https://github.com/Jayeskumar/agent_army"
+  },
+  "networks": [
+    {
+      "name": "agent_army_sdlc",
+      "front_man": "commander",
+      "hocon": "./agent_army_sdlc.network.json",
+      "description": "Multi-agent SDLC command network adapted from Jayeskumar/agent_army. Plans missions, dispatches specialist agents across strategy, engineering, quality, security, and release divisions, enforces quality gates, and produces structured After-Action Reports directly in your browser.",
+      "tags": [
+        "agentified-website",
+        "multi-agent-sdlc",
+        "developer-tools",
+        "quality-gates",
+        "agent-army"
+      ],
+      "sample_queries": [
+        "Plan a feature mission: add webhook signature verification with HMAC-SHA256 and replay protection.",
+        "Run a security & code review audit on a Node.js JWT auth middleware and check the quality gate.",
+        "Inspect the bugfix and release pipelines and show which specialist divisions are available.",
+        "Export an After-Action Report for our current mission board."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "supported_providers": [
+      {
+        "id": "demo",
+        "label": "Offline Deterministic Demo (No Key Required)",
+        "default_model": "agent-army-demo-v1"
+      },
+      {
+        "id": "otari",
+        "label": "Mozilla Otari (OpenAI-compatible)",
+        "base_url": "https://api.otari.ai/api/v1",
+        "default_model": "alibaba/qwen3.8-flash"
+      },
+      {
+        "id": "anthropic",
+        "label": "Anthropic Claude (BYOK)",
+        "base_url": "https://api.anthropic.com/v1/messages",
+        "default_model": "claude-sonnet-4-20250514"
+      },
+      {
+        "id": "openai",
+        "label": "OpenAI / OpenRouter (BYOK)",
+        "base_url": "https://api.openai.com/v1/chat/completions",
+        "default_model": "gpt-4o-mini"
+      }
+    ]
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:4173",
+    "http://localhost:4173"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "require_user_consent": true,
+    "private_context_default": "deny",
+    "note": "Calls only peer origins listed in allowed_peers (or explicitly approved by the visitor at runtime) after an explicit consent prompt. Private context is deny-by-default."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agent_army_sdlc",
+    "front_man": "commander",
+    "available": false,
+    "reason": "Static browser-first bundle; runs entirely client-side with zero server-side LLM costs."
+  },
+  "theme": {
+    "primary": "#2563eb",
+    "accent": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agent_army_sdlc",
+        "front_man": "commander",
+        "aliases": [
+          "agent_army_sdlc",
+          "commander",
+          "agent_army"
+        ],
+        "url": "agent_army_sdlc"
+      }
+    ],
+    "imports": [
+      {
+        "symbol": "external_security_peer",
+        "description": "Optional external Open Agentic Web peer network for cross-site security or compliance verification."
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "list_roster",
+      "inspect_pipeline",
+      "run_quality_gate",
+      "export_after_action_report",
+      "reset_mission_board"
+    ]
+  }
+}
